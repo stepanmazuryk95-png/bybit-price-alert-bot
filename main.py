@@ -16,24 +16,20 @@ def send_telegram(message):
     })
 
 def check_market():
-    url = BYBIT_URL + "/v5/market/tickers"
-    response = requests.get(url, params={
+    url = BYBIT_URL + "/v5/market/    params = {
         "category": "linear"
-response = requests.get(url, params=params, timeout=20)
+    }
 
-print("Bybit status:", response.status_code)
-print("Bybit response:", response.text[:500])
+    response = requests.get(url, params=params, timeout=15)
 
-response.raise_for_status()
-data = response.json()
+    print("Bybit status:", response.status_code)
+    print("Bybit response:", response.text[:500])
 
-print("HTTP status:", response.status_code)
-print("Bybit response:", response.text[:500])
+    response.raise_for_status()
+    payload = response.json()
 
-response.raise_for_status()
-data = response.json()
+    tickers = payload["result"]["list"]
 
-    tickers = response["result"]["list"]
     tickers.sort(
         key=lambda x: float(x["turnover24h"]),
         reverse=True
