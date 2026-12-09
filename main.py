@@ -3,8 +3,8 @@ import requests
 import time
 
 BYBIT_URL = "https://api.bybit.com"
-TELEGRAM_TOKEN = "ВСТАВ_ТОКЕН_БОТА"
-CHAT_ID = "ВСТАВ_CHAT_ID"
+TELEGRAM_TOKEN = "9127818975:AAET9wqAuJ9j35_rzijmO38TiM2j0DTdTxE"
+CHAT_ID = "814193544"
 
 sent = set()
 
