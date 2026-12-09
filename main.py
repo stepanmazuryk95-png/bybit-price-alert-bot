@@ -19,7 +19,13 @@ def check_market():
     url = BYBIT_URL + "/v5/market/tickers"
     response = requests.get(url, params={
         "category": "linear"
-    })response = requests.get(url, params=params, timeout=20)
+response = requests.get(url, params=params, timeout=20)
+
+print("Bybit status:", response.status_code)
+print("Bybit response:", response.text[:500])
+
+response.raise_for_status()
+data = response.json()
 
 print("HTTP status:", response.status_code)
 print("Bybit response:", response.text[:500])
